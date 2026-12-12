@@ -24,7 +24,6 @@ buildscript {
         // (firebase JS SDK ikoresha REST/gRPC gusa), ariko ni NGOMBWA kuri
         // expo-notifications (FCM/push notifications) no kuri Firebase native
         // SDKs izeza (Crashlytics, Analytics, n'ibindi).
-        classpath("com.google.gms:google-services:4.4.2")
     }
 }
 
