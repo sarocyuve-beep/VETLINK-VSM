@@ -1,0 +1,48 @@
+name: Build VETLINK APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install JavaScript dependencies
+        run: npm install
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Publish latest APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find app/build/outputs/apk/debug -name '*universal*.apk' -print -quit)
+          if [ -z "$APK" ]; then
+            APK=$(find app/build/outputs/apk/debug -name '*.apk' -print -quit)
+          fi
+          cp "$APK" VETLINK-v0.1.2.apk
+          gh release view v0.1.2 >/dev/null 2>&1 &&
+            gh release upload v0.1.2 VETLINK-v0.1.2.apk --clobber ||
+            gh release create v0.1.2 VETLINK-v0.1.2.apk \
+              --title "VETLINK v0.1.2" \
+              --notes "APK ya Android ya VETLINK v0.1.2."

@@ -2,6 +2,8 @@
 
 **Urubuga rwa porogaramu n'aho kuramo verisiyo:** https://sarocyuve-beep.github.io/VETLINK-VSM/
 
+**Install APK igezweho:** https://github.com/sarocyuve-beep/VETLINK-VSM/releases/latest/download/VETLINK-v0.1.2.apk
+
 **VETLINK** ni porogaramu ya telefone (Android) yo kwandikisha no gukurikirana amatungo mu Karere ka Musanze, u Rwanda. Ikoreshwa n'abashinzwe amatungo mu mirenge (SAROs), abaveterineri n'abaworozi mu ibarura ry'amatungo no guhererekanya amakuru.
 
 > *English: VETLINK is an Android livestock registration and tracking app, currently in pilot phase in Musanze District, Rwanda. Built with React Native (Expo) and Firebase.*

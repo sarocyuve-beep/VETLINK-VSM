@@ -1,0 +1,16 @@
+{
+  "name": "vetlink-mobile",
+  "version": "0.1.2",
+  "private": true,
+  "dependencies": {
+    "expo": "~51.0.0",
+    "expo-modules-core": "~1.12.0",
+    "react": "18.2.0",
+    "react-native": "0.74.5"
+  },
+  "devDependencies": {
+    "@react-native-community/cli-platform-android": "13.6.9",
+    "@react-native/gradle-plugin": "0.74.87",
+    "jsc-android": "^250231.0.0"
+  }
+}
