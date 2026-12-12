@@ -88,6 +88,16 @@ VETLINK_RELEASE_KEY_PASSWORD
 
 `INTERNET` · `RECORD_AUDIO` · `READ_EXTERNAL_STORAGE` · `WRITE_EXTERNAL_STORAGE` · `VIBRATE` · `SYSTEM_ALERT_WINDOW`
 
+## Ifishi yo kwandikisha amatungo
+
+Indangantego yo kwandikisha no ifishi y'inyandiko ibyemerera itsinda ry'iterambere, byongeyeho muri iyi repo:
+
+- [`docs/forms/VETLINK_Amafishi_yo_Kwandikisha_Amatungo.xlsx`](docs/forms/VETLINK_Amafishi_yo_Kwandikisha_Amatungo.xlsx) — ifishi ya Excel ku bwoko bwose bw'amatungo.
+- [`docs/forms/vetlink_registration_schema.json`](docs/forms/vetlink_registration_schema.json) — indangantego ya JSON Schema ya data, ihuriweho n'imirima rusange n'imirima yihariye ku bwoko.
+- [`app/src/main/assets/registration_schema.json`](app/src/main/assets/registration_schema.json) — JSON Schema ifite ku ruhande rwa Android kugira ikoreshwe n'JS bundle cyangwa imoduli y'inyuma.
+
+Amoko yateganyijwe: Inka, Ihene, Intama, Ingurube, Inkoko, Imbwa/Injangwe, Ifarashi, Ubuki, Amafi, n'Urukwavu.
+
 ## Uko bimeze ubu
 
 Icyiciro cy'igerageza (**pilot**) mu Karere ka Musanze. Zimwe mu ngingo zikiri gutunganywa.

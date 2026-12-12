@@ -1,0 +1,1318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VETLINK animal registration",
+  "description": "Common block + species-specific block. Individual species keyed by ear_tag; group species (Inkoko, Ubuki, Amafi) by house/apiary/pond.",
+  "$defs": {
+    "common": {
+      "type": "object",
+      "properties": {
+        "owner_name": {
+          "type": "string",
+          "title": "Amazina ya nyir'itungo"
+        },
+        "owner_nid": {
+          "type": "string",
+          "pattern": "^[0-9]{16}$",
+          "title": "Numero y'indangamuntu (NID)"
+        },
+        "owner_phone": {
+          "type": "string",
+          "pattern": "^07[0-9]{8}$",
+          "title": "Telefone"
+        },
+        "owner_sex": {
+          "type": "string",
+          "enum": [
+            "Gabo",
+            "Gore"
+          ],
+          "title": "Igitsina cya nyir'itungo"
+        },
+        "district": {
+          "type": "string",
+          "title": "Akarere"
+        },
+        "sector": {
+          "type": "string",
+          "title": "Umurenge"
+        },
+        "cell": {
+          "type": "string",
+          "title": "Akagari"
+        },
+        "village": {
+          "type": "string",
+          "title": "Umudugudu"
+        },
+        "gps": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "title": "Aho riherereye (GPS)"
+        },
+        "reg_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Itariki yo kwandikisha"
+        },
+        "registrar": {
+          "type": "string",
+          "title": "Uwandikishije (SARO/Veterineri)"
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "Ryavukiye mu rugo",
+            "Ryaguzwe",
+            "Girinka",
+            "Impano",
+            "Ryatumijwe hanze"
+          ],
+          "title": "Inkomoko y'itungo"
+        },
+        "purpose": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Amata",
+              "Inyama",
+              "Amagi",
+              "Ubworozi",
+              "Ubuhinzi",
+              "Kurinda",
+              "Indi"
+            ]
+          },
+          "title": "Intego"
+        },
+        "photo": {
+          "type": "string",
+          "description": "URL/ID y'ifoto",
+          "title": "Ifoto"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Rirakiriho",
+            "Ryagurishijwe",
+            "Ryapfuye",
+            "Ryimuriwe"
+          ],
+          "title": "Imiterere"
+        },
+        "notes": {
+          "type": "string",
+          "title": "Icyitonderwa"
+        }
+      },
+      "required": [
+        "owner_name",
+        "owner_nid",
+        "owner_phone",
+        "district",
+        "sector",
+        "cell",
+        "village",
+        "reg_date",
+        "registrar",
+        "origin",
+        "purpose",
+        "photo",
+        "status"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Inka"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "ear_tag": {
+              "type": "string",
+              "title": "Numero y'ikarita y'ugutwi (ear tag)"
+            },
+            "name": {
+              "type": "string",
+              "title": "Izina ry'inka"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Ikimasa",
+                "Inyana",
+                "Ishashi",
+                "Ikimasa gikuze",
+                "Inka"
+              ],
+              "title": "Igitsina"
+            },
+            "breed": {
+              "type": "string",
+              "enum": [
+                "Inyambo",
+                "Ankole",
+                "Friesian",
+                "Jersey",
+                "Gakondo",
+                "Zivanze (crossbreed)",
+                "Ubundi"
+              ],
+              "title": "Ubwoko"
+            },
+            "color": {
+              "type": "string",
+              "title": "Ibara n'ibimenyetso"
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Ibiro / ubunini (kg)"
+            },
+            "milk_per_day": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Amata ku munsi (litiro)"
+            },
+            "repro_status": {
+              "type": "string",
+              "enum": [
+                "Ntiyaterwa",
+                "Yaterewe intanga",
+                "Irabyaye",
+                "Irarera",
+                "Irahaze"
+              ],
+              "title": "Imiterere y'ubworozi"
+            },
+            "last_ai_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo gutera intanga bwa nyuma (AI)"
+            },
+            "bull_ai": {
+              "type": "string",
+              "title": "Ikimasa/intanga zakoreshejwe"
+            },
+            "calving_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo kubyara"
+            },
+            "vacc_fmd": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rw'Uburondwe (FMD) - itariki"
+            },
+            "vacc_lsd": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rw'Ibibyimba by'uruhu (LSD) - itariki"
+            },
+            "vacc_brucella": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo/ikizamini cya Brucellosis (Amakore) - itariki"
+            },
+            "vacc_anthrax": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa Anthrax - itariki"
+            },
+            "deworm_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo kuvura inzoka"
+            },
+            "movement_permit": {
+              "type": "string",
+              "title": "Uruhushya rwo kwimura itungo (nomero)"
+            },
+            "girinka": {
+              "type": "boolean",
+              "title": "Ryatanzwe muri Girinka?"
+            },
+            "insured": {
+              "type": "boolean",
+              "title": "Iri mu bwishingizi?"
+            }
+          },
+          "required": [
+            "ear_tag",
+            "birth_date",
+            "sex",
+            "breed",
+            "color",
+            "insured"
+          ]
+        },
+        "insurance_and_microchip": {
+          "type": "object",
+          "properties": {
+            "microchip_no": {
+              "type": "string",
+              "pattern": "^[0-9]{15}$",
+              "title": "Numero ya microchip (digits 15, ISO 11784/11785)"
+            },
+            "chip_site": {
+              "type": "string",
+              "enum": [
+                "Ugutwi kw'ibumoso",
+                "Ijosi (ibumoso)"
+              ],
+              "title": "Aho microchip yatewe"
+            },
+            "chip_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yatewe"
+            },
+            "chip_by": {
+              "type": "string",
+              "title": "Uwateye microchip"
+            },
+            "insurer": {
+              "type": "string",
+              "title": "Ikigo cy'ubwishingizi"
+            },
+            "policy_no": {
+              "type": "string",
+              "title": "Numero ya polisi"
+            },
+            "insured_value": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Agaciro k'itungo ryishingiwe (RWF)"
+            },
+            "policy_start": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki ubwishingizi butangiriyeho"
+            },
+            "policy_end": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki burangiriraho"
+            },
+            "photo_left": {
+              "type": "string",
+              "description": "URL/ID y'ifoto",
+              "title": "Ifoto: urubavu rw'ibumoso"
+            },
+            "photo_right": {
+              "type": "string",
+              "description": "URL/ID y'ifoto",
+              "title": "Ifoto: urubavu rw'iburyo"
+            },
+            "photo_front": {
+              "type": "string",
+              "description": "URL/ID y'ifoto",
+              "title": "Ifoto: imbere (mu maso)"
+            }
+          }
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "details": {
+                "properties": {
+                  "insured": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "insured"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "insurance_and_microchip": {
+                "type": "object",
+                "properties": {
+                  "microchip_no": {
+                    "type": "string",
+                    "pattern": "^[0-9]{15}$",
+                    "title": "Numero ya microchip (digits 15, ISO 11784/11785)"
+                  },
+                  "chip_site": {
+                    "type": "string",
+                    "enum": [
+                      "Ugutwi kw'ibumoso",
+                      "Ijosi (ibumoso)"
+                    ],
+                    "title": "Aho microchip yatewe"
+                  },
+                  "chip_date": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "Itariki yatewe"
+                  },
+                  "chip_by": {
+                    "type": "string",
+                    "title": "Uwateye microchip"
+                  },
+                  "insurer": {
+                    "type": "string",
+                    "title": "Ikigo cy'ubwishingizi"
+                  },
+                  "policy_no": {
+                    "type": "string",
+                    "title": "Numero ya polisi"
+                  },
+                  "insured_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "title": "Agaciro k'itungo ryishingiwe (RWF)"
+                  },
+                  "policy_start": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "Itariki ubwishingizi butangiriyeho"
+                  },
+                  "policy_end": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "Itariki burangiriraho"
+                  },
+                  "photo_left": {
+                    "type": "string",
+                    "description": "URL/ID y'ifoto",
+                    "title": "Ifoto: urubavu rw'ibumoso"
+                  },
+                  "photo_right": {
+                    "type": "string",
+                    "description": "URL/ID y'ifoto",
+                    "title": "Ifoto: urubavu rw'iburyo"
+                  },
+                  "photo_front": {
+                    "type": "string",
+                    "description": "URL/ID y'ifoto",
+                    "title": "Ifoto: imbere (mu maso)"
+                  }
+                },
+                "required": [
+                  "microchip_no",
+                  "chip_site",
+                  "chip_date",
+                  "chip_by",
+                  "insurer",
+                  "policy_no",
+                  "insured_value",
+                  "policy_start",
+                  "policy_end",
+                  "photo_left",
+                  "photo_right",
+                  "photo_front"
+                ]
+              }
+            },
+            "required": [
+              "insurance_and_microchip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Ihene"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "ear_tag": {
+              "type": "string",
+              "title": "Numero y'ikarita y'ugutwi"
+            },
+            "breed": {
+              "type": "string",
+              "enum": [
+                "Galla",
+                "Boer",
+                "Gakondo",
+                "Zivanze"
+              ],
+              "title": "Ubwoko"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Isekurume",
+                "Inyagazi"
+              ],
+              "title": "Igitsina"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "color": {
+              "type": "string",
+              "title": "Ibara"
+            },
+            "flock_size": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Ingano y'umukumbi wose"
+            },
+            "pregnant": {
+              "type": "boolean",
+              "title": "Irahaze?"
+            },
+            "kids_born": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare w'abana yabyaye"
+            },
+            "vacc_ppr": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa PPR - itariki"
+            },
+            "deworm_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo kuvura inzoka"
+            },
+            "housing": {
+              "type": "string",
+              "enum": [
+                "Ikiraro",
+                "Ihambiriye",
+                "Irishye"
+              ],
+              "title": "Aho iba"
+            }
+          },
+          "required": [
+            "ear_tag",
+            "breed",
+            "sex",
+            "birth_date",
+            "flock_size"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Intama"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "ear_tag": {
+              "type": "string",
+              "title": "Numero y'ikarita y'ugutwi"
+            },
+            "breed": {
+              "type": "string",
+              "enum": [
+                "Gakondo",
+                "Zivanze",
+                "Ubundi"
+              ],
+              "title": "Ubwoko"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Isekurume",
+                "Inyagazi"
+              ],
+              "title": "Igitsina"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "color": {
+              "type": "string",
+              "title": "Ibara"
+            },
+            "flock_size": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Ingano y'umukumbi wose"
+            },
+            "pregnant": {
+              "type": "boolean",
+              "title": "Irahaze?"
+            },
+            "vacc_ppr": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa PPR - itariki"
+            },
+            "deworm_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo kuvura inzoka"
+            },
+            "housing": {
+              "type": "string",
+              "enum": [
+                "Ikiraro",
+                "Ihambiriye",
+                "Irishye"
+              ],
+              "title": "Aho iba"
+            }
+          },
+          "required": [
+            "ear_tag",
+            "breed",
+            "sex",
+            "birth_date",
+            "flock_size"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Ingurube"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe (cyangwa itsinda ku zibyibushywa)"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "ear_tag": {
+              "type": "string",
+              "title": "Numero y'ikarita y'ugutwi"
+            },
+            "breed": {
+              "type": "string",
+              "enum": [
+                "Large White",
+                "Landrace",
+                "Gakondo",
+                "Zivanze"
+              ],
+              "title": "Ubwoko"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Isekurume",
+                "Inyagazi"
+              ],
+              "title": "Igitsina"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "production": {
+              "type": "string",
+              "enum": [
+                "Kubyaza",
+                "Konsa",
+                "Kubyibuha",
+                "Ikimasa (boar)"
+              ],
+              "title": "Icyiciro cy'umusaruro"
+            },
+            "farrow_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo kubyara bwa nyuma"
+            },
+            "piglets": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare w'ibyana"
+            },
+            "herd_size": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Ingano y'ingurube zose mu rugo"
+            },
+            "feed": {
+              "type": "string",
+              "enum": [
+                "Ibiryo by'inganda",
+                "Ibisigazwa",
+                "Ibyatsi",
+                "Bivanze"
+              ],
+              "title": "Ibiribwa bikoreshwa"
+            },
+            "asf_biosec": {
+              "type": "string",
+              "enum": [
+                "Yuzuye",
+                "Igice",
+                "Nta yo"
+              ],
+              "title": "Biosecurity ya ASF (uruzitiro, ubwiherero bw'inkweto, kutarya ibisigazwa bibisi)"
+            },
+            "pig_source": {
+              "type": "string",
+              "title": "Aho zaturutse (kugira ngo zikurikiranwe)"
+            },
+            "pen": {
+              "type": "boolean",
+              "title": "Ikiraro gifunze?"
+            }
+          },
+          "required": [
+            "ear_tag",
+            "breed",
+            "sex",
+            "birth_date",
+            "production",
+            "herd_size",
+            "asf_biosec",
+            "pig_source",
+            "pen"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Inkoko"
+        },
+        "registration_mode": {
+          "const": "Itsinda (umukumbi/inzu)"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "house_id": {
+              "type": "string",
+              "title": "Nomero/izina ry'inzu y'inkoko"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "Zitera amagi (layers)",
+                "Zibyibushye (broilers)",
+                "Kuroiler",
+                "Gakondo",
+                "Izindi"
+              ],
+              "title": "Ubwoko bw'inkoko"
+            },
+            "count": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare w'inkoko ziriho"
+            },
+            "capacity": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Ingano y'inzu (umubare ishobora kwakira)"
+            },
+            "placement_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki zashyiriweho (day-old)"
+            },
+            "hatchery": {
+              "type": "string",
+              "title": "Aho ibyana byaguzwe (hatchery)"
+            },
+            "age_weeks": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Imyaka y'inkoko (ibyumweru)"
+            },
+            "eggs_day": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Amagi ku munsi"
+            },
+            "vacc_nd": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa Newcastle - itariki"
+            },
+            "vacc_gumboro": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa Gumboro - itariki"
+            },
+            "vacc_marek": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa Marek - itariki"
+            },
+            "vacc_pox": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rw'ibicurane/fowl pox - itariki"
+            },
+            "mortality": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Impfu mu kwezi"
+            },
+            "biosecurity": {
+              "type": "string",
+              "enum": [
+                "Yuzuye",
+                "Igice",
+                "Nta yo"
+              ],
+              "title": "Biosecurity (inkweto, uruzitiro, kwirinda abashyitsi)"
+            }
+          },
+          "required": [
+            "house_id",
+            "type",
+            "count",
+            "capacity",
+            "placement_date",
+            "hatchery",
+            "age_weeks",
+            "biosecurity"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Imbwa/Injangwe"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "species": {
+              "type": "string",
+              "enum": [
+                "Imbwa",
+                "Injangwe"
+              ],
+              "title": "Imbwa cyangwa Injangwe"
+            },
+            "name": {
+              "type": "string",
+              "title": "Izina"
+            },
+            "breed": {
+              "type": "string",
+              "title": "Ubwoko"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Gabo",
+                "Gore"
+              ],
+              "title": "Igitsina"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "color": {
+              "type": "string",
+              "title": "Ibara n'ibimenyetso"
+            },
+            "vacc_rabies": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rw'ibisazi (rabies) - itariki"
+            },
+            "rabies_cert": {
+              "type": "string",
+              "title": "Numero y'icyemezo cy'urukingo"
+            },
+            "rabies_next": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'urukingo rutaha"
+            },
+            "sterilized": {
+              "type": "boolean",
+              "title": "Yabazwe (sterilization)?"
+            },
+            "microchip_no": {
+              "type": "string",
+              "pattern": "^[0-9]{15}$",
+              "title": "Numero ya microchip (niba ihari)"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "Kurinda",
+                "Mu rugo",
+                "Guhiga",
+                "Kuragira"
+              ],
+              "title": "Umumaro"
+            }
+          },
+          "required": [
+            "species",
+            "name",
+            "sex",
+            "birth_date",
+            "color",
+            "vacc_rabies",
+            "rabies_cert",
+            "role"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Ifarashi"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "title": "Izina"
+            },
+            "microchip_no": {
+              "type": "string",
+              "pattern": "^[0-9]{15}$",
+              "title": "Numero ya microchip"
+            },
+            "breed": {
+              "type": "string",
+              "title": "Ubwoko"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Isekurume",
+                "Inyagazi",
+                "Yabazwe"
+              ],
+              "title": "Igitsina"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "color": {
+              "type": "string",
+              "title": "Ibara n'ibimenyetso (umweru ku mutwe/amaguru)"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "Gutwara",
+                "Siporo",
+                "Ubukerarugendo",
+                "Ubworozi"
+              ],
+              "title": "Umumaro"
+            },
+            "vacc_ahs": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa African Horse Sickness - itariki"
+            },
+            "vacc_tetanus": {
+              "type": "string",
+              "format": "date",
+              "title": "Urukingo rwa Tetanus - itariki"
+            }
+          },
+          "required": [
+            "name",
+            "sex",
+            "birth_date",
+            "color",
+            "role"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Ubuki"
+        },
+        "registration_mode": {
+          "const": "Itsinda (aho inzuki ziri/imizinga)"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "apiary_name": {
+              "type": "string",
+              "title": "Izina ry'aho imizinga iri (apiary)"
+            },
+            "apiary_gps": {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number"
+                },
+                "lng": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "lat",
+                "lng"
+              ],
+              "title": "GPS y'aho imizinga iri"
+            },
+            "hive_count": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare w'imizinga yose"
+            },
+            "hive_occupied": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Imizinga irimo inzuki"
+            },
+            "hive_traditional": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Imizinga gakondo"
+            },
+            "hive_kenya": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Imizinga ya Kenya Top Bar"
+            },
+            "hive_langstroth": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Imizinga ya Langstroth"
+            },
+            "strength": {
+              "type": "string",
+              "enum": [
+                "Nke",
+                "Iringaniye",
+                "Nyinshi"
+              ],
+              "title": "Imbaraga z'inzuki muri rusange"
+            },
+            "honey_kg": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umusaruro w'ubuki ku mwaka (kg)"
+            },
+            "pests": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Varroa",
+                  "American foulbrood",
+                  "Ibindi",
+                  "Nta"
+                ]
+              },
+              "title": "Indwara/ibyonnyi byabonetse"
+            },
+            "coop": {
+              "type": "string",
+              "title": "Koperative y'abafashi (niba ihari)"
+            }
+          },
+          "required": [
+            "apiary_name",
+            "apiary_gps",
+            "hive_count",
+            "hive_occupied"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Amafi"
+        },
+        "registration_mode": {
+          "const": "Itsinda (ibidendezi)"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "pond_count": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare w'ibidendezi"
+            },
+            "pond_area": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Ubunini bw'igidendezi (m²)"
+            },
+            "water_source": {
+              "type": "string",
+              "enum": [
+                "Umugezi",
+                "Imvura",
+                "Isoko",
+                "Pompe"
+              ],
+              "title": "Aho amazi aturuka"
+            },
+            "species": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Tilapia",
+                  "Clarias (Silure)",
+                  "Ayandi"
+                ]
+              },
+              "title": "Ubwoko bw'amafi"
+            },
+            "stock_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki yo gushyiramo ibyana (fingerlings)"
+            },
+            "stock_count": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare w'ibyana byashyizwemo"
+            },
+            "hatchery": {
+              "type": "string",
+              "title": "Aho ibyana byaguzwe (hatchery)"
+            },
+            "feed": {
+              "type": "string",
+              "enum": [
+                "Iby'inganda",
+                "Iby'iwacu",
+                "Bivanze"
+              ],
+              "title": "Ibiryo bikoreshwa"
+            },
+            "harvest_kg": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umusaruro (kg)"
+            },
+            "mortality": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Impfu"
+            }
+          },
+          "required": [
+            "pond_count",
+            "pond_area",
+            "water_source",
+            "species",
+            "stock_date",
+            "stock_count",
+            "hatchery"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "species": {
+          "const": "Urukwavu"
+        },
+        "registration_mode": {
+          "const": "Itungo rimwe cyangwa itsinda"
+        },
+        "common": {
+          "$ref": "#/$defs/common"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "ear_tag": {
+              "type": "string",
+              "title": "Numero/ikimenyetso (niba ari rimwe)"
+            },
+            "breed": {
+              "type": "string",
+              "enum": [
+                "California",
+                "New Zealand White",
+                "Gakondo",
+                "Zivanze"
+              ],
+              "title": "Ubwoko"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "Gabo",
+                "Gore"
+              ],
+              "title": "Igitsina"
+            },
+            "count": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Umubare (ku itsinda)"
+            },
+            "birth_date": {
+              "type": "string",
+              "format": "date",
+              "title": "Itariki y'amavuko (cyangwa imyaka)"
+            },
+            "housing": {
+              "type": "string",
+              "enum": [
+                "Utuzu (hutches)",
+                "Mu nzu",
+                "Ahandi"
+              ],
+              "title": "Aho ziba"
+            }
+          },
+          "required": [
+            "breed",
+            "sex",
+            "count"
+          ]
+        }
+      },
+      "required": [
+        "species",
+        "common",
+        "details"
+      ]
+    }
+  ]
+}
