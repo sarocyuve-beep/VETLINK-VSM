@@ -63,7 +63,6 @@ android {
             keyPassword 'android'
         }
         release {
-            signingConfig signingConfigs.debug
             if (project.hasProperty('VETLINK_RELEASE_STORE_FILE')) {
                 storeFile file(VETLINK_RELEASE_STORE_FILE)
                 storePassword VETLINK_RELEASE_STORE_PASSWORD
@@ -78,6 +77,7 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
+            signingConfig signingConfigs.debug
             shrinkResources (findProperty('android.enableShrinkResourcesInReleaseBuilds')?.toBoolean() ?: false)
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
