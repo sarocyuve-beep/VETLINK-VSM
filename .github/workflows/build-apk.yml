@@ -20,7 +20,9 @@ jobs:
           node-version: "20"
 
       - name: Install JavaScript dependencies
-        run: npm install
+        run: |
+          npm install
+          ln -sfn "$GITHUB_WORKSPACE/node_modules" "$(dirname "$GITHUB_WORKSPACE")/node_modules"
 
       - uses: actions/setup-java@v5
         with:
