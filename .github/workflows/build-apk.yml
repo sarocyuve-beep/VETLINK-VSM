@@ -38,15 +38,15 @@ jobs:
       - name: Build APK
         env:
           NODE_ENV: production
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Publish latest APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APK=$(find app/build/outputs/apk/debug -name '*universal*.apk' -print -quit)
+          APK=$(find app/build/outputs/apk/release -name '*universal*.apk' -print -quit)
           if [ -z "$APK" ]; then
-            APK=$(find app/build/outputs/apk/debug -name '*.apk' -print -quit)
+            APK=$(find app/build/outputs/apk/release -name '*.apk' -print -quit)
           fi
           VERSION=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' app/build.gradle | head -1)
           TAG="v$VERSION"
